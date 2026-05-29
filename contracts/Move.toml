@@ -1,0 +1,6 @@
+[package]
+name = "walrusbeat"
+edition = "2024.beta"
+
+[addresses]
+walrusbeat = "0x0"
