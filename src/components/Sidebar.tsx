@@ -4,14 +4,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCurrentAccount } from '@mysten/dapp-kit';
 import { isStoreOwner } from '@/lib/marketplace';
-import { MusicNote, Tag, Briefcase, Upload } from './icons';
+import { MusicNote, Briefcase, Upload, ExternalLink } from './icons';
 
 const navItems = [
   { href: '/', label: 'Beats', icon: MusicNote },
-  { href: '/?genre=trap', label: 'Genres', icon: Tag },
   { href: '/upload', label: 'List', icon: Upload },
   { href: '/mine', label: 'Mine', icon: Briefcase },
 ];
+
+const network = process.env.NEXT_PUBLIC_WALRUS_NETWORK || 'testnet';
+const marketplaceId = process.env.NEXT_PUBLIC_MARKETPLACE_OBJECT_ID;
+const contractUrl = marketplaceId
+  ? `https://suiscan.xyz/${network}/object/${marketplaceId}`
+  : null;
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -65,6 +70,21 @@ export function Sidebar() {
               </Link>
             );
           })}
+
+          {contractUrl && (
+            <a
+              href={contractUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
+            >
+              <ExternalLink className="h-5 w-5" />
+              <span>Contract</span>
+              <span className="ml-auto text-[10px] uppercase tracking-wider text-fg-muted/70 group-hover:text-accent">
+                Sui
+              </span>
+            </a>
+          )}
         </nav>
       </div>
 

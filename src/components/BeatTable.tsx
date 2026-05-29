@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { LICENSE_LABELS } from '@/types/beat';
 import type { BeatListing } from '@/types/beat';
 import { BeatCover } from './BeatCover';
 import { Waveform } from './Waveform';
@@ -26,7 +27,7 @@ export function BeatTable({
       <div className="hidden items-center gap-3 border-b border-hairline px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-fg-muted md:flex">
         <span className="w-12">#</span>
         <span className="flex-1">Title</span>
-        <span className="w-24">Genre</span>
+        <span className="w-24">License</span>
         <span className="w-12 text-right">BPM</span>
         <span className="hidden w-40 lg:block">Waveform</span>
         <span className="w-20 text-right">Price</span>
@@ -71,7 +72,7 @@ export function BeatTable({
                   {listing.title}
                 </Link>
                 <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-fg-muted md:hidden">
-                  <span>{listing.genre}</span>
+                  <span>{LICENSE_LABELS[listing.licenseType]}</span>
                   <span>·</span>
                   <span className="font-mono tabular">{listing.bpm} BPM</span>
                   <span>·</span>
@@ -80,7 +81,7 @@ export function BeatTable({
               </div>
 
               <div className="hidden w-24 truncate text-sm text-fg-muted md:block">
-                {listing.genre}
+                {LICENSE_LABELS[listing.licenseType]}
               </div>
 
               <div className="hidden w-12 text-right font-mono text-sm tabular text-fg-muted md:block">
