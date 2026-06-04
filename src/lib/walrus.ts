@@ -20,7 +20,7 @@ const PUBLISHER_BASE =
 
 export async function uploadAudioBlob(
   audioBytes: Uint8Array,
-  epochs: number = 3,
+  epochs: number = 53,
 ): Promise<string> {
   const res = await fetch(`${PUBLISHER_BASE}/v1/blobs?epochs=${epochs}`, {
     method: 'PUT',

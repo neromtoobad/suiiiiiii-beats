@@ -9,8 +9,15 @@ const MARKETPLACE_ID = process.env.NEXT_PUBLIC_MARKETPLACE_OBJECT_ID ?? '';
 // it requires the seller to sign a delist_beat tx; this just keeps it out of
 // the marketplace, detail, and "listed by you" views.
 const HIDDEN_LISTING_IDS = new Set<string>([
+  // Test / early listings
   '0x1e59b19f73778198fe63e38c5fd8e7bab560b8eb4f9a96819d0277cf89edf0a8', // "run"
   '0xcf4bdbfe0c14c51aa3ffbda9a16f666cc69b3a2c2148a74086ea15010518c0f3', // "Walkthrough Beat" (test)
+  // Beats whose Walrus blob expired (uploaded with the old 3-epoch retention)
+  '0xc2f51471f44aff3dd990b681a4daac93c3277a3aa1820ded1a770ceac19112f4', // "Tatum"
+  '0x1fa5246bd82c407f396199b351c8fdee8fd27fca1fc897be4112c5596d8059fe', // "dallas"
+  '0x66b7876c977824fa1ab6f83393b57a4fb0b5d921d6d1a89273cedd10c461540b', // "carnivals"
+  '0x044bd364fe2bac0e3bcc45d37c7b15cee7691e264150ec4493dcb78ea6e8b306', // "wicked"
+  '0x6f82d8f75530b9fefd01533c8bcfc26780a2634745cb54d260fa4f39f4aaf9ce', // "late"
 ]);
 
 // The single store owner allowed to upload/list beats. Everyone else can only

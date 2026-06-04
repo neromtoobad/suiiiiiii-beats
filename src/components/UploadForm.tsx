@@ -67,7 +67,9 @@ export function UploadForm() {
 
       const bytes = new Uint8Array(await file.arrayBuffer());
 
-      const uploadedBlobId = await uploadAudioBlob(bytes, 3);
+      // 53 epochs = Walrus testnet's max retention. The old default of 3 was
+      // far too short and beats' audio expired off Walrus within days.
+      const uploadedBlobId = await uploadAudioBlob(bytes, 53);
       setBlobId(uploadedBlobId);
 
       setStatus('minting');
